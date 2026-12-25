@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0a0a0a;
+  --ink-soft: #131313;
+  --paper: #f1efea;
+  --paper-soft: #e6e3dc;
+  --stone: #8a8780;
+  --stone-dark: #54524d;
+  --accent: #ff3b1f;
+  --rule-dark: rgba(241, 239, 234, 0.14);
+  --rule-light: rgba(10, 10, 10, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+body {
+  font-family: 'DM Sans', 'Readex Pro', system-ui, sans-serif;
+  background-color: var(--ink);
+  color: var(--paper);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[dir='rtl'] body {
+  font-family: 'Readex Pro', 'DM Sans', system-ui, sans-serif;
+}
+
+/* Display Poster Font — condensed brutalist cinema look */
+.font-poster {
+  font-family: 'Anton', 'Changa', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+html[dir='rtl'] .font-poster {
+  font-family: 'Changa', 'Readex Pro', sans-serif;
+  letter-spacing: 0;
+}
+
+/* High-fashion editorial italic serif contrast */
+.font-serif-ed {
+  font-family: 'Instrument Serif', 'Readex Pro', Georgia, serif;
+}
+
+/* Technical camera / timecode monospace */
+.font-tc {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Crisp custom scrollbar — zero gradients */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Authentic 35mm film grain overlay */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Brutalist architectural hairline grid lines */
+.bg-grid-dark {
+  background-image: linear-gradient(to right, rgba(241, 239, 234, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 239, 234, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Pure ticker tape animation */
+@keyframes ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+
+.ticker-track-slow {
+  display: flex;
+  width: max-content;
+  animation: ticker 44s linear infinite reverse;
+}
+
+.ticker-wrap:hover .ticker-track,
+.ticker-wrap:hover .ticker-track-slow {
+  animation-play-state: paused;
+}
+
+/* Editorial clip-path reveal */
+.img-film-grade {
+  filter: grayscale(100%) contrast(1.12) brightness(0.92);
+  transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .img-film-grade,
+.img-film-grade:hover {
+  filter: grayscale(0%) contrast(1.04) brightness(1);
+}
+
+/* Brutalist ink underline link */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Raw film strip sprocket holes */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 12px,
+    rgba(241, 239, 234, 0.22) 12px,
+    rgba(241, 239, 234, 0.22) 24px,
+    transparent 24px,
+    transparent 38px
+  );
+}
+
+/* Subtle horizontal stroke outline type */
+.type-outline-paper {
+  -webkit-text-stroke: 1.5px rgba(241, 239, 234, 0.35);
+  color: transparent;
+}
+
+.type-outline-ink {
+  -webkit-text-stroke: 1.5px rgba(10, 10, 10, 0.28);
+  color: transparent;
+}
+
+/* Hide default cursor only when custom director cursor is active */
+@media (pointer: fine) {
+  body.director-cursor-on,
+  body.director-cursor-on a,
+  body.director-cursor-on button {
+    cursor: none !important;
+  }
+}
