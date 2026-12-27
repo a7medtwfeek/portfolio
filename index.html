@@ -8,9 +8,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Changa:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Zero-flash boot shield: hides page from ms 0 until Giant Cursor Split takes over -->
+    <style>
+      html[data-mouse-boot] #root { visibility: hidden !important; }
+      html[data-mouse-boot] { background: #0A0A0A !important; }
+    </style>
+    <script>
+      (function () {
+        try {
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var able = typeof Highlight === 'function' && window.CSS && CSS.highlights && !reduce;
+          if (able && !location.hash) {
+            document.documentElement.setAttribute('data-mouse-boot', '1');
+            window.__mouseBootTimer = setTimeout(function () {
+              document.documentElement.removeAttribute('data-mouse-boot');
+            }, 4500);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#0A0A0A] text-[#F1EFEA] antialiased selection:bg-[#FF3B1F] selection:text-[#F1EFEA] overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script src="/mouse.js" data-color="#FF3B1F" data-mode="full" data-cursors="14" data-repeat="always" defer></script>
   </body>
 </html>

@@ -137,15 +137,15 @@ export function MotionWallSection({ lang, onSelectReel }: MotionWallSectionProps
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.motion-head',
-        { y: 40, opacity: 0 },
+        { y: 24, opacity: 1 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
+          duration: 0.65,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 80%',
+            start: 'top 92%',
             once: true,
           },
         }

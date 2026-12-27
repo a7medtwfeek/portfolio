@@ -3,7 +3,6 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MagneticCursor } from './components/MagneticCursor';
-import { CinemaPreloader } from './components/CinemaPreloader';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { KineticMarquee } from './components/KineticMarquee';
@@ -22,7 +21,6 @@ const METEOR_STORAGE_KEY = 'at_portrait_meteor_count';
 
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
-  const [preloaderDone, setPreloaderDone] = useState(false);
   const [activeReel, setActiveReel] = useState<MotionReel | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [playMeteorFx, setPlayMeteorFx] = useState(false);
@@ -40,7 +38,12 @@ export function App() {
     });
 
     lenis.on('scroll', ScrollTrigger.update);
-    const ticker = (time: number) => lenis.raf(time * 1000);
+    const ticker = (time: number) => {
+      // Do not let Lenis fight the native Giant-Cursor page builder scroll!
+      const m = (window as unknown as { mouseJs?: { state?: string } }).mouseJs;
+      if (m?.state === 'playing') return;
+      lenis.raf(time * 1000);
+    };
     gsap.ticker.add(ticker);
     gsap.ticker.lagSmoothing(0);
 
@@ -79,11 +82,6 @@ export function App() {
       {/* Instant Zero-Lag Difference Blend Cursor */}
       <MagneticCursor />
 
-      {/* Editorial Paper Countdown Slate Preloader */}
-      {!preloaderDone && (
-        <CinemaPreloader onComplete={() => setPreloaderDone(true)} />
-      )}
-
       {/* Fixed Masthead stays outside shake transform context */}
       <Navbar
         lang={lang}
@@ -96,7 +94,7 @@ export function App() {
         <main>
           <HeroSection
             lang={lang}
-            ready={preloaderDone}
+            ready={true}
             onSelectReel={(reel) => setActiveReel(reel)}
             onOpenContact={handleOpenPortraitContact}
           />

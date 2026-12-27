@@ -42,45 +42,8 @@ export function HeroSection({ lang, ready, onSelectReel, onOpenContact }: HeroSe
     if (!ready || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Dramatic entrance reveal
-      gsap.fromTo(
-        '.stage-portrait',
-        { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          scale: 1,
-          duration: 1.15,
-          ease: 'expo.out',
-        }
-      );
-
-      gsap.fromTo(
-        '.stage-type',
-        { y: 70, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.95,
-          stagger: 0.1,
-          delay: 0.15,
-          ease: 'power4.out',
-        }
-      );
-
-      gsap.fromTo(
-        '.stage-flank',
-        { y: 90, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.1,
-          stagger: 0.12,
-          delay: 0.3,
-          ease: 'expo.out',
-        }
-      );
-
-      // Scroll-driven monumental horizontal split (Locomotive / Studio Freight style)
+      // Keep Hero immediately visible (opacity: 1) so mouse.js scans & draws every plate cleanly,
+      // while preserving smooth scroll-scrubbed kinetic parallax!
       gsap.to(topTypeRef.current, {
         xPercent: lang === 'ar' ? 14 : -14,
         ease: 'none',
@@ -181,6 +144,7 @@ export function HeroSection({ lang, ready, onSelectReel, onOpenContact }: HeroSe
         {/* Subtle Giant Watermark Crosshair */}
         <div
           aria-hidden="true"
+          data-mouse-skip
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
           <div className="w-full h-[1px] bg-[#F1EFEA]/[0.06]" />
@@ -188,13 +152,13 @@ export function HeroSection({ lang, ready, onSelectReel, onOpenContact }: HeroSe
           <div className="absolute w-[62vh] h-[62vh] rounded-full border border-[#F1EFEA]/[0.07]" />
         </div>
 
-        {/* GIANT KINETIC DISPLAY TYPE — BEHIND PORTRAIT (TOP) */}
+        {/* GIANT KINETIC DISPLAY TYPE — IN FRONT TOP (MATCHES CODE × MOTION!) */}
         <div
           ref={topTypeRef}
           aria-hidden="true"
-          className="stage-type pointer-events-none select-none absolute top-[10%] sm:top-[7%] left-0 right-0 flex justify-center whitespace-nowrap z-0 overflow-visible"
+          className="stage-type pointer-events-none select-none absolute top-[1%] sm:top-[0.5%] left-0 right-0 flex justify-center whitespace-nowrap z-30 mix-blend-difference"
         >
-          <span className="font-poster uppercase text-[#F1EFEA] leading-[0.82] tracking-[-0.02em] text-[20vw] sm:text-[17vw] lg:text-[15.5vw]">
+          <span className="font-poster uppercase text-[#F1EFEA] leading-[0.84] tracking-[-0.02em] text-[14.5vw] sm:text-[12.5vw] lg:text-[11vw]">
             {lang === 'en' ? 'AHMED TWFEEK' : 'أحمد توفيق'}
           </span>
         </div>
@@ -245,7 +209,7 @@ export function HeroSection({ lang, ready, onSelectReel, onOpenContact }: HeroSe
           onClick={onOpenContact}
           data-cursor="contact"
           data-cursor-label="CONTACT"
-          className="stage-portrait group relative z-10 w-[74vw] max-w-[320px] sm:max-w-[360px] lg:max-w-[385px] aspect-[3/4] cursor-pointer transition-transform duration-300 ease-out"
+          className="stage-portrait group relative z-10 mt-10 sm:mt-12 mb-4 w-[74vw] max-w-[320px] sm:max-w-[360px] lg:max-w-[385px] aspect-[3/4] cursor-pointer transition-transform duration-300 ease-out"
         >
           {/* Raw Architectural Corner Marks */}
           <span className="pointer-events-none absolute -top-2.5 -left-2.5 w-5 h-5 border-t-2 border-l-2 border-[#FF3B1F]" />
@@ -264,7 +228,7 @@ export function HeroSection({ lang, ready, onSelectReel, onOpenContact }: HeroSe
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/30 via-transparent to-[#0A0A0A]/65" />
 
             {/* Crisp Editorial Frame Label */}
-            <div dir="ltr" className="absolute top-3 left-3 right-3 flex items-center justify-between font-tc text-[10px] tracking-[0.18em] text-[#F1EFEA]">
+            <div dir="ltr" className="absolute top-[11%] sm:top-[12%] left-3 right-3 flex items-center justify-between font-tc text-[10px] tracking-[0.18em] text-[#F1EFEA]">
               <span className="bg-[#0A0A0A]/85 px-2 py-0.5 border border-[#F1EFEA]/25">
                 ACPC · EELU
               </span>
@@ -318,9 +282,9 @@ export function HeroSection({ lang, ready, onSelectReel, onOpenContact }: HeroSe
         <div
           ref={bottomTypeRef}
           aria-hidden="true"
-          className="stage-type pointer-events-none select-none absolute bottom-[4%] sm:bottom-[3%] left-0 right-0 flex justify-center whitespace-nowrap z-30 mix-blend-difference"
+          className="stage-type pointer-events-none select-none absolute bottom-[2%] sm:bottom-[3%] left-0 right-0 flex justify-center whitespace-nowrap z-30 mix-blend-difference"
         >
-          <span className="font-poster uppercase text-[#F1EFEA] leading-[0.82] tracking-[-0.02em] text-[17vw] sm:text-[13.5vw] lg:text-[12vw]">
+          <span className="font-poster uppercase text-[#F1EFEA] leading-[0.84] tracking-[-0.02em] text-[14.5vw] sm:text-[12.5vw] lg:text-[11vw]">
             {lang === 'en' ? 'CODE × MOTION' : 'كود × موشن'}
           </span>
         </div>
